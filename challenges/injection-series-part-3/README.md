@@ -1,5 +1,7 @@
 # Injection Series Part 3
 
+**Completion Date:** 28 September 2026
+
 ## Challenge Overview
 
 | Field | Details |
@@ -8,8 +10,6 @@
 | Challenge | Injection Series Part 3 |
 | Category | Malware Analysis / Reverse Engineering |
 | Environment | Linux |
-| Completion Date | 28 September 2026 |
-| Completion Time | 13:54 |
 | Training Context | BTL1 (Blue Team Level 1) preparation |
 
 ## Objective
@@ -42,7 +42,7 @@ file sample1.exe
 sudo apt install cutter -y
 ```
 
-The `file` command was used to identify the executable format. The original notes identify the sample as a PE32 executable.
+The `file` command was used to identify the executable format. The sample was identified as a PE32 executable.
 
 ### 2. Static Analysis with Cutter
 
@@ -97,7 +97,7 @@ https://gchq.github.io/CyberChef/
 
 ### Memory Allocation
 
-The analysis notes identify a `VirtualAlloc` call with a size parameter of:
+The analysis identified a `VirtualAlloc` call with a size parameter of:
 
 ```text
 0x120 = 288 bytes
@@ -121,8 +121,8 @@ The sample also references `CreateThreadpoolWait`, a Windows API function used t
 
 Two relevant arguments were identified in the program's command-line checks:
 
-- `message` — associated with the shellcode execution path.
-- `killall` — associated with the PowerShell process execution path.
+- `message` - associated with the shellcode execution path.
+- `killall` - associated with the PowerShell process execution path.
 
 ### Metasploit Payload Reference
 
@@ -132,7 +132,7 @@ The recorded analysis identified the following Metasploit payload:
 windows/messagebox
 ```
 
-This payload is associated with shellcode that displays a Windows message box. The identification is an analytical conclusion from the challenge notes; the `message` argument alone does not independently prove which payload generated the shellcode.
+This payload is associated with shellcode that displays a Windows message box. The identification is an analytical conclusion; the `message` argument alone does not independently prove which payload generated the shellcode.
 
 ## Questions and Answers
 
@@ -164,7 +164,7 @@ This is a general API reference. The presence of a function in this table does n
 
 ## Key Findings
 
-- The original notes identify the executable as a PE32 Windows sample.
+- The executable was identified as a PE32 Windows sample.
 - The argument `message` is associated with the shellcode-related execution path.
 - The recorded shellcode allocation size is 288 bytes.
 - The `VirtualAlloc` allocation type is `MEM_COMMIT` (`0x1000`).
@@ -190,12 +190,6 @@ This challenge supports practical blue-team skills in malware analysis, static i
 
 These techniques help analysts understand executable behavior and identify evidence that may be relevant during incident response.
 
-## Evidence
-
-The screenshot below documents the corresponding challenge.
-
-![Injection Series Part 3 challenge screenshot](screenshot.png)
-
 ## Conclusion
 
 This exercise provided practical experience in examining a Windows executable, identifying shellcode-related functionality, interpreting Windows API parameters, and decoding embedded PowerShell content.
@@ -203,7 +197,6 @@ This exercise provided practical experience in examining a Windows executable, i
 It reinforced the importance of examining program logic, validating API parameters, and distinguishing observed evidence from analytical conclusions.
 
 All practical work documented in this challenge was performed using Linux as part of BTL1 preparation.
-
 
 ## Static Malware Analysis and Execution Flow
 

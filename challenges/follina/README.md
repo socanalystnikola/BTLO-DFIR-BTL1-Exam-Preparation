@@ -1,5 +1,7 @@
 # Follina - CVE-2022-30190
 
+**Completion Date:** 23 September 2026
+
 ## Challenge Information
 
 | Field | Details |
@@ -8,7 +10,6 @@
 | Category | Malware Analysis |
 | Environment | Linux |
 | Training Context | BTL1 (Blue Team Level 1) preparation |
-| Completion Date | 23 September 2026, 11:37 |
 | Vulnerability | CVE-2022-30190 |
 
 ## Overview
@@ -67,9 +68,9 @@ The investigation highlights several DFIR concepts:
 
 ## Limitations
 
-The findings are based on the available challenge notes and documented investigation workflow. The original sample was not supplied with this repository for independent re-analysis.
+The findings are based on the available challenge information and documented investigation workflow. The original sample was not supplied with this repository for independent re-analysis.
 
-- The SHA1 hash and challenge answers are transcribed from the available notes.
+- The SHA1 hash and challenge answers are transcribed from the available challenge information.
 - The suspicious URL and relationship-file finding are recorded challenge results.
 - The 4096-byte threshold and msdt.exe process observation were not independently verified using raw execution telemetry.
 - No original process-monitoring capture or complete endpoint event-log evidence was available for validation.
@@ -83,11 +84,6 @@ The Follina challenge demonstrates how static examination of an Office document 
 Hash calculation, file-type identification, archive extraction, XML relationship inspection, and identification of suspicious external references provide a structured starting point for investigating potentially malicious Office documents.
 
 The exercise supports BTL1 preparation by reinforcing evidence handling, basic malware-analysis techniques, and the importance of distinguishing documented findings from independently verified evidence.
-
-## Evidence
-
-- screenshot.png - BTLO challenge screenshot.
-
 
 ## Investigation Workflow
 

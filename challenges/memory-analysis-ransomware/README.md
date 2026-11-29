@@ -9,7 +9,7 @@
 | Environment | Linux |
 | Tool | Volatility 3 |
 | Evidence File | infected.vmem |
-| Completion Date | 24 September 2026, 09:31 |
+| Completion Date | 24 September 2026 |
 | Training Context | BTL1 (Blue Team Level 1) preparation |
 
 ## 1. Challenge Overview
@@ -207,7 +207,7 @@ The investigation recorded the following artifacts:
 
 ## 7. Investigation Limitations
 
-The documentation is based on the original challenge notes and the command outputs transcribed in those notes.
+The documentation is based on the documented challenge findings and the command outputs transcribed in those notes.
 
 The following limitations apply:
 
@@ -232,7 +232,6 @@ This challenge reinforces practical memory-forensics skills relevant to incident
 
 ## 9. Evidence
 
-- `screenshot.png` - BTLO challenge completion screenshot.
 - `README.md` - Challenge methodology, commands, answers, findings, and limitations.
 
 ---

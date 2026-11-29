@@ -217,7 +217,7 @@ flowchart TD
     style E1 fill:#7b3030,color:#fff
     style G fill:#7b3030,color:#fff
 ```
-**Evidence note:** The diagram summarizes findings reproduced from the original challenge notes. The raw `access.log` was not independently re-analyzed during repository documentation. The recorded HTTP 404 response does not establish when or why the web shell became unavailable, nor does it prove successful code execution.
+**Evidence note:** The diagram summarizes findings reproduced from the documented challenge findings. The raw `access.log` was not independently re-analyzed during repository documentation. The recorded HTTP 404 response does not establish when or why the web shell became unavailable, nor does it prove successful code execution.
 
 ## 8. BTL1 Learning Outcomes
 
@@ -236,7 +236,7 @@ This challenge reinforces practical skills relevant to Blue Team and DFIR invest
 
 ## 9. Limitations and Evidence Handling
 
-This repository documentation is based on the original challenge notes and the recorded challenge results.
+This repository documentation is based on the documented challenge findings and the recorded challenge results.
 
 The original `access.log` was not independently re-acquired and re-analyzed as part of this repository documentation. Therefore:
 

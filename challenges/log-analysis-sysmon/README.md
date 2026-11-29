@@ -1,3 +1,4 @@
+
 # Log Analysis - Sysmon
 
 ## Challenge Information
@@ -9,23 +10,22 @@
 | Platform | Blue Team Labs Online (BTLO) |
 | Lab Environment | Linux |
 | Evidence Type | Sysmon JSON event log |
-| Completion Date | 24 September 2026, 07:40 |
+| Completion Date | 24 September 2026 |
 | Status | Completed |
 
 ## Overview
 
-This challenge focuses on investigating Windows Sysmon events stored in a JSON file to reconstruct attacker activity.
+This challenge focuses on investigating Windows Sysmon events stored in a JSON file to reconstruct suspicious activity.
 
-The investigation covers an HTA file used to gain initial access, PowerShell-based malware downloading, environment variable manipulation, LOLBIN abuse, malware execution, dependency analysis, privilege escalation tooling, and reverse shell activity.
+The investigation covers an HTA file associated with initial access, PowerShell-based malware downloading, environment variable manipulation, LOLBIN abuse, malware execution, DLL dependency analysis, privilege escalation tooling, and possible reverse shell activity.
 
-The objective is to use log-analysis techniques to identify suspicious processes, command lines, downloaded files, DLL dependencies, and network indicators.
+The objective is to identify suspicious processes, command lines, downloaded files, DLL dependencies, and network indicators using log-analysis techniques.
 
 ## Evidence
 
-- `screenshot.png` - BTLO challenge completion screenshot.
-- `sysmon-events.json` - Sysmon JSON evidence file referenced in the challenge notes. The original evidence file is not included in this repository.
+- `sysmon-events.json` - Sysmon JSON event log used for the investigation.
 
-The findings below are documented from the challenge investigation notes. The original JSON evidence was not independently re-acquired and re-analysed during repository preparation.
+The evidence file is not included in this repository. The findings documented below have not been independently re-verified against the original JSON event log during repository preparation.
 
 ## Investigation Methodology
 
@@ -33,19 +33,23 @@ The findings below are documented from the challenge investigation notes. The or
 
 The first step is to identify the evidence file format and inspect its initial records.
 
-    cd ~/Downloads
-    file sysmon-events.json
-    head -5 sysmon-events.json
+```bash
+cd ~/Downloads
+file sysmon-events.json
+head -5 sysmon-events.json
+```
 
 These commands help confirm the file type and provide an initial view of the event structure.
 
 ### 2. Initial Access - HTA File
 
-The investigation identified `updater.hta` in the attack chain.
+The investigation identified `updater.hta` in the reported attack chain.
 
-    grep -i "\.hta" sysmon-events.json
+```bash
+grep -i "\.hta" sysmon-events.json
+```
 
-The challenge notes indicate that `mshta.exe` executed `updater.hta` from the Downloads directory.
+The recorded finding indicates that `mshta.exe` executed `updater.hta` from the Downloads directory.
 
 HTA files are HTML Applications that can be executed through Microsoft HTML Application Host (`mshta.exe`). Their execution can be abused to run attacker-controlled scripts and commands.
 
@@ -55,13 +59,17 @@ HTA files are HTML Applications that can be executed through Microsoft HTML Appl
 
 The next step was to identify the PowerShell command used to retrieve the malware and the destination port.
 
-    grep -i "CommandLine" sysmon-events.json | grep -iE "http|download"
+```bash
+grep -i "CommandLine" sysmon-events.json | grep -iE "http|download"
+```
 
-The notes identify `Invoke-WebRequest` as the PowerShell cmdlet used to download `supply.exe`.
+The investigation identified `Invoke-WebRequest` as the PowerShell cmdlet used to download `supply.exe`.
 
-The download URL was:
+The reported download URL was:
 
-    http://192.168.1.11:6969/supply.exe
+```text
+http://192.168.1.11:6969/supply.exe
+```
 
 **Findings:**
 - PowerShell cmdlet: `Invoke-WebRequest`
@@ -73,21 +81,29 @@ The download URL was:
 
 The investigation identified manipulation of the Windows `COMSPEC` environment variable.
 
-    grep -i "CommandLine" sysmon-events.json | grep -i "set "
+```bash
+grep -i "CommandLine" sysmon-events.json | grep -i "set "
+```
 
-The challenge notes report that the variable was redirected to:
+The recorded value was:
 
-    comspec=C:\windows\temp\supply.exe
+```text
+COMSPEC=C:\windows\temp\supply.exe
+```
 
 `COMSPEC` normally identifies the command interpreter used by Windows, typically `cmd.exe`. Redirecting it to an unexpected executable is suspicious and may indicate an attempt to interfere with normal command execution.
 
-**Finding:** `COMSPEC` was redirected to `C:\windows\temp\supply.exe`.
+**Findings:**
+- Environment variable: `COMSPEC`
+- Reported value: `C:\windows\temp\supply.exe`
 
 ### 5. LOLBIN Abuse
 
-The investigation identified `ftp.exe` as the legitimate Windows binary abused during the attack.
+The investigation identified `ftp.exe` as the legitimate Windows binary reportedly abused during the attack.
 
-    grep -i "CommandLine" sysmon-events.json | grep -iE "ftp|powershell|cmd|wscript"
+```bash
+grep -i "CommandLine" sysmon-events.json | grep -iE "ftp|powershell|cmd|wscript"
+```
 
 LOLBIN stands for Living Off The Land Binary. It describes a legitimate operating-system binary that an attacker abuses to perform malicious actions.
 
@@ -95,9 +111,11 @@ LOLBIN stands for Living Off The Land Binary. It describes a legitimate operatin
 
 ### 6. First Command Executed by the Malware
 
-The challenge notes identify `ipconfig` as the first command executed by `supply.exe`.
+The recorded finding identifies `ipconfig` as the first command executed by `supply.exe`.
 
-    grep -i "supply.exe" sysmon-events.json | grep -i "CommandLine"
+```bash
+grep -i "supply.exe" sysmon-events.json | grep -i "CommandLine"
+```
 
 `ipconfig` displays network configuration information. Its execution may indicate basic host and network reconnaissance.
 
@@ -107,25 +125,31 @@ The challenge notes identify `ipconfig` as the first command executed by `supply
 
 DLL dependency events were reviewed to identify the runtime associated with the malware.
 
-    grep -i "\.dll" sysmon-events.json | sort -u | head -30
+```bash
+grep -i "\.dll" sysmon-events.json | sort -u | head -30
+```
 
-The notes identify `python27.dll` among the dependencies loaded by `supply.exe`.
+The investigation identified `python27.dll` among the dependencies reportedly loaded by `supply.exe`.
 
 This is consistent with a binary that embeds or relies on the Python 2.7 runtime.
 
 **Finding:** Python
 
-The presence of `python27.dll` supports the Python attribution. It does not, by itself, prove which packaging tool was used.
+The presence of `python27.dll` supports the Python runtime attribution. It does not, by itself, prove which packaging tool was used.
 
 ### 8. Additional Download - JuicyPotato
 
 The investigation identified a subsequent download from GitHub.
 
-    grep -i "CommandLine" sysmon-events.json | grep -iE "http"
+```bash
+grep -i "CommandLine" sysmon-events.json | grep -iE "http"
+```
 
-The URL recorded in the challenge notes is:
+The reported URL was:
 
-    https://github.com/ohpe/juicy-potato/releases/download/v0.1/JuicyPotato.exe
+```text
+https://github.com/ohpe/juicy-potato/releases/download/v0.1/JuicyPotato.exe
+```
 
 JuicyPotato is a Windows privilege escalation tool associated with abuse of certain Windows token impersonation privileges.
 
@@ -133,18 +157,20 @@ JuicyPotato is a Windows privilege escalation tool associated with abuse of cert
 
 ### 9. Reverse Shell Activity
 
-The final investigation step focused on the network connection attempted by `nc.exe`.
+The final investigation step focused on the network connection reportedly attempted by `nc.exe`.
 
-    grep -i "CommandLine" sysmon-events.json | grep -iE "nc|netcat"
+```bash
+grep -i "CommandLine" sysmon-events.json | grep -iE "nc|netcat"
+```
 
-The notes report a connection attempt to `192.168.1.11` on port `9898`.
+The recorded destination was `192.168.1.11` on port `9898`.
 
 **Findings:**
 - Utility: `nc.exe`
 - Destination IP: `192.168.1.11`
 - Destination port: `9898`
 
-This is consistent with attempted reverse shell activity. The command-line evidence described in the notes does not independently prove that the connection succeeded.
+This is consistent with attempted reverse shell activity. The available findings do not independently prove that the connection succeeded.
 
 ## Questions and Answers
 
@@ -152,7 +178,7 @@ This is consistent with attempted reverse shell activity. The command-line evide
 |---:|---|---|
 | 1 | What is the file that gave access to the attacker? | `updater.hta` |
 | 2 | What is the PowerShell cmdlet used to download the malware file and what is the port? | `Invoke-WebRequest`, `6969` |
-| 3 | What is the name of the environment variable set by the attacker? | `comspec=C:\windows\temp\supply.exe` |
+| 3 | What is the name of the environment variable set by the attacker? | `COMSPEC` |
 | 4 | What is the process used as a LOLBIN to execute malicious commands? | `ftp.exe` |
 | 5 | What is the first command executed by the malware? | `ipconfig` |
 | 6 | What language is the malware written in? | `python` |
@@ -161,70 +187,86 @@ This is consistent with attempted reverse shell activity. The command-line evide
 
 ## Consolidated Command Reference
 
-The following commands provide a neutral starting point for analysing the evidence without directly including the expected answers in the search terms.
+The following commands provide a starting point for analysing the evidence without directly including the expected answers in the search terms.
 
 **Initial inspection**
 
-    file sysmon-events.json
-    head -5 sysmon-events.json
+```bash
+file sysmon-events.json
+head -5 sysmon-events.json
+```
 
 **HTA execution indicators**
 
-    grep -i "\.hta" sysmon-events.json
+```bash
+grep -i "\.hta" sysmon-events.json
+```
 
 **Download-related command lines**
 
-    grep -i "CommandLine" sysmon-events.json | grep -iE "http|download"
+```bash
+grep -i "CommandLine" sysmon-events.json | grep -iE "http|download"
+```
 
 **Environment variable changes**
 
-    grep -i "CommandLine" sysmon-events.json | grep -i "set "
+```bash
+grep -i "CommandLine" sysmon-events.json | grep -i "set "
+```
 
 **Potential LOLBIN activity**
 
-    grep -i "CommandLine" sysmon-events.json | grep -iE "ftp|powershell|cmd|wscript"
+```bash
+grep -i "CommandLine" sysmon-events.json | grep -iE "ftp|powershell|cmd|wscript"
+```
 
 **Malware-related command lines**
 
-    grep -i "supply.exe" sysmon-events.json | grep -i "CommandLine"
+```bash
+grep -i "supply.exe" sysmon-events.json | grep -i "CommandLine"
+```
 
 **DLL dependency indicators**
 
-    grep -i "\.dll" sysmon-events.json | sort -u | head -30
+```bash
+grep -i "\.dll" sysmon-events.json | sort -u | head -30
+```
 
 **Potential network utility activity**
 
-    grep -i "CommandLine" sysmon-events.json | grep -iE "nc|netcat"
+```bash
+grep -i "CommandLine" sysmon-events.json | grep -iE "nc|netcat"
+```
 
 These searches are useful for initial triage. For a complete investigation, JSON-aware parsing with `jq` is preferable when the event structure permits it. Results should be correlated by timestamp, process ID, parent process ID, image path, and command line rather than interpreted as isolated strings.
 
 ## DFIR Findings
 
-The challenge notes describe the following attack sequence:
+The recorded findings describe the following attack sequence:
 
-1. `mshta.exe` executes `updater.hta`, providing the initial execution path.
+1. `mshta.exe` executes `updater.hta`, providing the reported initial execution path.
 2. PowerShell uses `Invoke-WebRequest` to download `supply.exe` from `192.168.1.11:6969`.
-3. The attacker modifies `COMSPEC` to point to the downloaded executable.
-4. `ftp.exe` is abused as a LOLBIN.
+3. The attacker reportedly modifies `COMSPEC` to point to the downloaded executable.
+4. `ftp.exe` is identified as a LOLBIN in the activity.
 5. `supply.exe` executes `ipconfig`, consistent with network reconnaissance.
 6. The presence of `python27.dll` indicates a Python runtime dependency.
-7. The attacker downloads `JuicyPotato.exe`.
-8. `nc.exe` attempts to establish a reverse shell connection to `192.168.1.11:9898`.
+7. The attacker reportedly downloads `JuicyPotato.exe`.
+8. `nc.exe` is associated with an attempted reverse shell connection to `192.168.1.11:9898`.
 
-This sequence provides a useful investigative model for correlating Sysmon process and network events.
+This sequence provides an investigative model for correlating Sysmon process and network events. The exact event order and process relationships have not been independently verified.
 
 ### Sysmon Attack Chain Reconstruction
 
 ```mermaid
 flowchart TD
-    A["Sysmon JSON event log<br/>(findings transcribed from notes)"]
+    A["Sysmon JSON event log"]
     A --> B["Initial execution"]
     B --> B1["mshta.exe executes updater.hta"]
     A --> C["PowerShell download activity"]
     C --> C1["Invoke-WebRequest"]
     C1 --> C2["supply.exe<br/>192.168.1.11:6969"]
-    A --> D["Environment / process findings"]
-    D --> D1["COMSPEC -> C:\windows\temp\supply.exe"]
+    A --> D["Environment and process findings"]
+    D --> D1["COMSPEC points to C:/windows/temp/supply.exe"]
     D --> D2["ftp.exe - LOLBIN"]
     D --> D3["supply.exe executes ipconfig"]
     D --> D4["python27.dll dependency"]
@@ -235,7 +277,7 @@ flowchart TD
     F1 --> F2["192.168.1.11:9898<br/>connection attempt"]
 ```
 
-> **Evidence note:** This diagram summarizes findings recorded in the challenge notes. The original Sysmon JSON was not independently re-acquired and re-analyzed for this repository entry. Exact timestamps, PIDs, parent-child relationships and event order remain unverified. Successful privilege escalation and reverse-shell connection are not confirmed.
+> **Evidence note:** This diagram summarizes the recorded findings. The original Sysmon JSON was not independently re-acquired and re-analysed for this repository entry. Exact timestamps, PIDs, parent-child relationships, and event order remain unverified. Successful privilege escalation and a successful reverse shell connection are not confirmed.
 
 ## Key Indicators
 
@@ -247,6 +289,7 @@ flowchart TD
 | Download cmdlet | `Invoke-WebRequest` | File retrieval |
 | Download source | `192.168.1.11:6969` | Internal lab address and port |
 | Modified variable | `COMSPEC` | Environment variable manipulation |
+| Reported variable value | `C:\windows\temp\supply.exe` | Unexpected command interpreter path |
 | LOLBIN | `ftp.exe` | Living Off The Land Binary |
 | Reconnaissance command | `ipconfig` | Network configuration discovery |
 | Runtime dependency | `python27.dll` | Python 2.7 runtime |
@@ -269,11 +312,11 @@ flowchart TD
 
 ## Limitations and Evidence Notes
 
-- Findings and answers are transcribed from the original challenge notes.
-- The original `sysmon-events.json` file was not independently re-acquired or re-analysed while preparing this repository entry.
-- The exact timestamps, process IDs, parent process relationships, and event-level sequence have not been independently verified here.
+- The documented findings have not been independently re-verified against the original `sysmon-events.json` during repository preparation.
+- The evidence file is not included in this repository entry.
+- Exact timestamps, process IDs, parent process relationships, and the event-level sequence have not been independently verified.
 - The presence of `python27.dll` supports a Python runtime attribution but does not independently establish the malware's complete development or packaging process.
-- The reported reverse shell command indicates an attempted connection; successful communication is not established by the notes alone.
+- The reported reverse shell command indicates an attempted connection; successful communication is not established.
 - The reported use of JuicyPotato does not independently prove that privilege escalation succeeded.
 - No malware was executed as part of preparing this documentation.
 
@@ -281,6 +324,4 @@ flowchart TD
 
 This challenge demonstrates how Sysmon telemetry can be used to reconstruct suspicious Windows activity through process execution, command-line arguments, DLL dependencies, and network indicators.
 
-The investigation highlights the importance of correlating multiple events to understand the attack sequence rather than relying on a single suspicious process or command.
-
-The practical techniques are directly relevant to BTL1 preparation, particularly Windows log analysis, malware investigation, and incident timeline reconstruction.
+The investigation highlights the importance of correlating multiple events to understand an attack sequence rather than relying on a single suspicious process or command.

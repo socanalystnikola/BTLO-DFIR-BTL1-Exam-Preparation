@@ -8,8 +8,7 @@
 | Category | Digital Forensics / Malware Analysis |
 | Environment | Linux |
 | Training Context | BTL1 (Blue Team Level 1) exam preparation |
-| Completion Date | 24 September 2026, 10:20 |
-| Evidence | screenshot.png |
+| Completion Date | 24 September 2026 |
 
 ## Overview
 
@@ -154,7 +153,7 @@ A SOC analyst should preserve the original evidence, calculate cryptographic has
 
 ## Limitations
 
-- The VirusTotal detection ratio is reproduced from the original challenge notes and was not independently rechecked during this documentation process.
+- The VirusTotal detection ratio is reproduced from the documented challenge findings and was not independently rechecked during this documentation process.
 - The presence of /OpenAction does not, by itself, establish successful execution.
 - No execution of the suspicious PDF was performed as part of this documented static-analysis workflow.
 - The findings describe the challenge evidence and should not be interpreted as proof of compromise on a real endpoint.
@@ -167,9 +166,7 @@ The challenge reinforces practical DFIR skills involving removable-media investi
 
 ## Evidence
 
-The original BTLO challenge completion screenshot is included as:
 
-- screenshot.png
 
 ## USB and PDF Investigation Flow
 

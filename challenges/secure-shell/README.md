@@ -7,7 +7,6 @@
 | Challenge | Secure Shell |
 | Category | Log Analysis |
 | Completion Date | 25 September 2026 |
-| Completion Time | 15:13 |
 | Environment | Linux |
 | Purpose | BTL1 (Blue Team Level 1) exam preparation |
 

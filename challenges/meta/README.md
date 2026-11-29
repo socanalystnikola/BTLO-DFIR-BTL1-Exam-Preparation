@@ -9,7 +9,6 @@
 | Category | Digital Forensics / Metadata Analysis |
 | Environment | Linux |
 | Completion Date | 23 September 2026 |
-| Completion Time | 11:31 |
 | Training Context | BTL1 (Blue Team Level 1) preparation |
 
 ## Overview
@@ -136,7 +135,6 @@ The main forensic lesson is that metadata should be examined carefully and indep
 
 ## Evidence
 
-- `screenshot.png` - BTLO challenge screenshot.
 
 
 ## Image Metadata Analysis Workflow

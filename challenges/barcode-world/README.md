@@ -9,7 +9,6 @@
 | Category | Miscellaneous / Data Decoding |
 | Environment | Linux |
 | Primary Tools | Python 3, OpenCV, pyzbar, awk, grep |
-| Evidence Screenshot | `images/Screenshot_28.png` |
 | Objective | Decode barcode images and recover the challenge flag |
 
 ## Overview
@@ -18,7 +17,6 @@ Barcode World is a data-decoding challenge involving a collection of numbered im
 
 The documented workflow processes images named from `1.png` through `9374.png`, combines decoded barcode data and searches the resulting text for a flag.
 
-The original investigation notes report the following flag:
 
 **Flag:** `SBT{B4rc0d3_H15t0Ry}`
 
@@ -28,14 +26,8 @@ The original image dataset and generated output files were not independently re-
 
 The following evidence is included in this repository:
 
-- `images/Screenshot_28.png` - Screenshot of the Barcode World challenge.
-- Original investigation notes - Used as the source for the documented workflow and reported answer.
 
-The screenshot was copied from the original evidence directory. Its SHA256 hash was compared with the source file and both values matched:
 
-| File | SHA256 |
-|---|---|
-| Screenshot_28.png | `36E6B0AB3235ED984733BB6D62ECA6D2A9A7898972E9B197B10F801FD7EAF6A6` |
 
 ## Investigation Methodology
 
@@ -158,7 +150,7 @@ SBT{B4rc0d3_H15t0Ry}
 |---|---|
 | Do you know the history of barcodes? | `SBT{B4rc0d3_H15t0Ry}` |
 
-The answer is transcribed from the original challenge notes and has not been independently verified against the complete barcode dataset.
+The answer is transcribed from the documented challenge findings and has not been independently verified against the complete barcode dataset.
 
 ## Tools and Resources
 
@@ -187,6 +179,7 @@ The original notes include the following general barcode reference:
 
 | Format | General Characteristics |
 |---|---|
+| Completion Date | 23 September 2026 |
 | Code 39 | Alphanumeric encoding; commonly uses asterisks as start and stop delimiters |
 | Code 128 | Compact alphanumeric barcode format |
 | EAN-13 | Retail barcode containing 13 digits |
@@ -212,11 +205,9 @@ The workflow illustrates how information embedded in image-based data can be rec
 ## Limitations and Evidence Notes
 
 - The original barcode image dataset was not included in the repository.
-- The Python script and reported output were transcribed from the original investigation notes.
 - The reported flag was not independently reproduced from the original images.
 - The relationship between the Python-generated text output and the separate decimal-ASCII `awk` conversion requires clarification.
 - The exact barcode formats and the number of successfully decoded images were not independently verified.
-- The screenshot confirms the challenge identity but does not independently prove the decoding results.
 
 These limitations distinguish documented challenge answers from independently verified forensic findings.
 
@@ -237,11 +228,9 @@ This challenge provides practical experience with:
 
 Barcode World demonstrates a practical data-decoding workflow that combines image processing, barcode recognition, byte handling and text analysis.
 
-The original notes report the flag `SBT{B4rc0d3_H15t0Ry}`. The repository preserves the documented methodology and challenge screenshot while explicitly identifying the evidence that was not independently reproduced.
+The documented investigation reports the flag `SBT{B4rc0d3_H15t0Ry}`. The methodology and reported answer are retained, with limitations clearly identified.
 
-## Screenshot
 
-![Barcode World Challenge Screenshot](images/Screenshot_28.png)
 
 ## Barcode Analysis Workflow
 

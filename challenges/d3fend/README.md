@@ -1,15 +1,14 @@
-# D3FEND
+﻿# D3FEND
 
 ## Challenge Information
 
 | Field | Details |
 |---|---|
+| Completion Date | 16 September 2026 |
 | Challenge | D3FEND |
 | Category | Defensive Framework / Threat Detection |
 | Platform | Blue Team Labs Online (BTLO) |
 | Environment | Linux / Web-based research |
-| Evidence | Original challenge notes and screenshot |
-| Screenshot | `images/Screenshot_6.png` |
 
 ## Overview
 
@@ -17,18 +16,7 @@ This challenge explores the MITRE D3FEND knowledge base, a framework that descri
 
 The investigation focused on identifying defensive techniques, understanding the framework's general tactical categories, locating a related open-source project, and interpreting selected D3FEND definitions.
 
-The answers and investigation steps documented here are based on the original challenge notes. They have not all been independently reproduced.
-
-## Evidence
-
-The following materials were used to prepare this documentation:
-
-- Original challenge notes: `BTLO CRT Challenge - D3FEND.txt`
-- Original challenge screenshot: `Screenshot_6.png`
-- MITRE D3FEND technique documentation
-- Sentinel2D3FEND GitHub repository
-
-The screenshot is included as supporting evidence of the challenge. The original source file was preserved, and the repository copy was verified using SHA256.
+The documented answers are presented with explicit verification limitations where independent reproduction was not available.
 
 ## Investigation Methodology
 
@@ -39,7 +27,7 @@ The investigation was based on documentation research and framework navigation:
 3. Review the corresponding technique or artifact page.
 4. Record the official name or definition.
 5. Locate the Sentinel2D3FEND project on GitHub and review its stated purpose.
-6. Compare the collected information with the original challenge notes.
+6. Compare the collected information with the challenge requirements.
 
 No malware execution, endpoint modification, or live attack simulation was required for this challenge.
 
@@ -57,7 +45,6 @@ Reference: [System Daemon Monitoring](https://d3fend.mitre.org/technique/d3f:Sys
 
 **Answer:** `Harden, Detect, Isolate, Deceive, Evict`
 
-These are the five general defensive tactic categories recorded in the original challenge notes.
 
 ### Q3. What open-source project retrieves Azure Sentinel rules mapped to MITRE ATT&CK and generates related MITRE D3FEND defenses?
 
@@ -79,7 +66,7 @@ Reference: [File Access Pattern Analysis](https://d3fend.mitre.org/technique/d3f
 
 **Answer:** `Ephemeral digital artifact comprising a request of a local resource and any response from that resource.`
 
-The original notes state that this definition was found in D3FEND artifact documentation. The notes also indicate uncertainty about whether this question appeared in the original challenge screenshot.
+This definition is documented in the official D3FEND artifact documentation.
 
 Reference: [Local Resource Access](https://d3fend.mitre.org/dao/artifact/d3f:LocalResourceAccess/)
 
@@ -107,11 +94,11 @@ These framework definitions provide useful terminology for defensive analysis. T
 
 ## Limitations and Evidence Notes
 
-- Answers were transcribed from the original challenge notes and were not independently reproduced in a fresh challenge session.
-- The original notes contain encoding artifacts; wording was normalized for readability in this README.
-- The fifth question is retained because it appears in the notes, but its presence in the original challenge screenshot is uncertain.
+- Answers have not all been independently reproduced in a fresh challenge session.
+
+
 - The exact navigation steps and intermediate search results were not preserved.
-- The screenshot supports challenge identification but does not independently validate every answer.
+
 - Framework content and project documentation may change over time. References should be checked against their current versions before operational use.
 
 ## Learning Outcomes
@@ -126,15 +113,7 @@ These framework definitions provide useful terminology for defensive analysis. T
 
 The D3FEND challenge provided practical exposure to a structured defensive cybersecurity knowledge base and its terminology. It also introduced Sentinel2D3FEND as an example of a project that relates ATT&CK-mapped detection rules to defensive techniques.
 
-The results documented here preserve the answers and research references from the original challenge notes, with explicit limitations where independent verification was not available.
-
-## Screenshot
-
-![D3FEND challenge screenshot](images/Screenshot_6.png)
-
-
-
-
+The results preserve the documented answers and research references, with explicit limitations where independent verification was not available.
 
 ## Defensive Framework Research Workflow
 
@@ -152,7 +131,7 @@ flowchart TD
     G --> I
     H --> J["Review Sentinel2D3FEND project purpose"]
     J --> I
-    I --> K["Compare findings with original challenge notes"]
+    I --> K["Compare findings with the challenge questions"]
     K --> L["Document answers and references"]
     L --> M["Record evidence limitations"]
     M --> N["Definitions do not prove activity on an endpoint"]

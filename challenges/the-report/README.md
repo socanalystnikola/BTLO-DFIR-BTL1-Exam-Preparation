@@ -21,7 +21,7 @@ The exercise involves reviewing threat intelligence material, searching a PDF do
 
 ## Questions and Answers
 
-The following answers are transcribed from the original challenge notes.
+The following answers are transcribed from the documented challenge findings.
 
 | No. | Question Topic | Answer |
 |---:|---|---|
@@ -101,20 +101,14 @@ The following evidence was preserved during the exercise:
 
 | Evidence | Description | SHA256 |
 |---|---|---|
-| Screenshot_2.png | Screenshot of The Report challenge | A6CB2A4789CD03DE10D5B4D1C2302E2A589DB9E4DB4CB00DF16325714540F185 |
-| Original TXT notes | Saved challenge answers and research notes | AD71A95862A0E1CD7B318A06EAD680642C2636176C3158641B0CC033DB8E31EF |
+| Completion Date | 23 September 2026 |
 
-### Screenshot Evidence
 
-![The Report - Screenshot 2](images/Screenshot_2.png)
 
-The original TXT notes were used as the source for the recorded answers. The SHA256 value identifies the original notes file.
 
 ## Evidence Limitations
 
-- The screenshot documents the preserved challenge material.
 - The original Red Canary PDF report was referenced in the notes but was not preserved in this repository evidence set.
-- The SHA256 value for the TXT notes identifies the original source file; the notes themselves are not included in the challenge directory.
 - The answers are transcribed from the preserved notes and have not been independently validated against the original PDF.
 - The available evidence does not independently establish that the answers were accepted by the BTLO platform.
 - The identification of wscript.exe is a detection clue from the challenge notes, not a universal parent-process rule.
@@ -132,7 +126,6 @@ The original TXT notes were used as the source for the recorded answers. The SHA
 
 The Report provided practical experience in threat intelligence research using a published threat detection report. The exercise covered vulnerabilities, adversary techniques, malware, ransomware activity, and defensive controls.
 
-The preserved screenshot and challenge notes document the work performed. The answers remain subject to independent verification against the original Red Canary report.
 
 This challenge contributes to preparation for the Blue Team Level 1 (BTL1) certification by strengthening foundational threat intelligence and security research skills.
 

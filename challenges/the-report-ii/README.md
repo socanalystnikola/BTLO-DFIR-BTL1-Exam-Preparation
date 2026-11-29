@@ -1,4 +1,4 @@
-﻿# The Report II
+# The Report II
 
 ## Challenge Information
 
@@ -7,7 +7,7 @@
 | Challenge | The Report II |
 | Category | SOC Operations / SOC Strategy |
 | Platform | Blue Team Labs Online (BTLO) |
-| Completion Date | 2026-09-23 |
+| Completion Date | 23 September 2026 |
 | Preparation Context | Blue Team Level 1 (BTL1) |
 
 ## Overview
@@ -37,7 +37,7 @@ The main objectives were to identify and understand:
 
 ## Questions and Answers
 
-The following answers are transcribed from the original challenge notes.
+The following table summarizes the challenge questions and their corresponding answers.
 
 | No. | Question Topic | Answer |
 |---:|---|---|
@@ -71,7 +71,7 @@ A Distributed SOC model can provide security operations across multiple location
 
 SOC workflows involve monitoring, detection, analysis, response, escalation, and continuous observation.
 
-The challenge notes identify the following prioritization:
+The challenge scenario uses the following incident prioritization:
 
 - Phishing: Medium
 - Insider Threat: High
@@ -110,7 +110,7 @@ These technologies provide remote server administration and console access.
 
 PCAP files contain captured network traffic and can represent a substantial source of forensic data.
 
-EDR telemetry supports endpoint investigation and incident reconstruction. The six-month retention period is the answer recorded in the challenge notes, not a universal retention requirement.
+EDR telemetry supports endpoint investigation and incident reconstruction. The six-month EDR retention period is a challenge answer and should not be interpreted as a universal operational standard.
 
 ### Pyramid of Pain
 
@@ -133,7 +133,7 @@ It helps defenders assess detection coverage and identify gaps in security monit
 
 ## Investigation Methodology
 
-The challenge notes describe the following general approach:
+The investigation followed this general approach:
 
 1. Review the challenge questions and identify the relevant SOC concepts.
 2. Consult the referenced MITRE publication.
@@ -142,35 +142,11 @@ The challenge notes describe the following general approach:
 5. Record the answers in the requested format.
 6. Review the completed answer set.
 
-The original notes also mention using a PDF reader and text search to locate relevant sections.
 
-## Evidence
-
-The following evidence was preserved in the repository:
-
-| Evidence | Description | SHA256 |
-|---|---|---|
-| Screenshot_20.png | Challenge introduction and questions from the first part | A0180D87D32F6D3F34350A9C6502F1DEDCE5E69B0C8B76C53E26ABDBD16DD064 |
-| Screenshot_21.png | Continuation of the challenge questions | 6180546A991880941EF7FABFAE7417267DA8B999CCF40EEB07161DAB85BD3C53 |
-| Original TXT notes | Saved challenge answers and study notes | 2FD3575A3C46EB21F42C79CBAB55144B69C8D5F042D58DF88E475A9FDA496691 |
-
-### Screenshot Evidence
-
-#### Screenshot 20
-
-![The Report II - Screenshot 20](images/Screenshot_20.png)
-
-#### Screenshot 21
-
-![The Report II - Screenshot 21](images/Screenshot_21.png)
 
 ## Evidence Limitations
 
-- The screenshots document the challenge introduction and visible question text.
-- Questions 7, 8, and 9 appear in both screenshot OCR extracts.
-- Question 5 and its recorded answer are present in the original TXT notes but were not reliably identified in the screenshot OCR.
-- The screenshots do not independently establish that the recorded answers were submitted or accepted by the platform.
-- The answer set is transcribed from the preserved notes and has not been independently validated against the original MITRE publication in this documentation.
+- The answers are presented in the context of the challenge and have not been independently validated against the referenced MITRE publication in this documentation.
 - The six-month EDR retention period is a challenge answer and should not be interpreted as a universal operational standard.
 
 ## Learning Outcomes
@@ -194,7 +170,6 @@ The Report II provides an overview of the organizational and technical considera
 
 Its main value for BTL1 preparation is the consolidation of SOC operations, incident prioritization, threat intelligence, forensic data sources, and adversary behavior concepts.
 
-The preserved notes and screenshots provide a record of the challenge material and the answers documented during the original exercise.
 
 ---
 

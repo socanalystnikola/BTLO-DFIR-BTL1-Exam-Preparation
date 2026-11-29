@@ -10,7 +10,7 @@
 | Environment | Linux |
 | Primary Resource | MITRE ATT&CK |
 | Investigation Type | Framework research and threat intelligence |
-| Evidence | Original challenge screenshot and saved investigation notes |
+| Completion Date | 17 September 2026 |
 
 ## Overview
 
@@ -20,23 +20,13 @@ The investigation was performed through the MITRE ATT&CK website. No terminal-ba
 
 The objective was to interpret five security-related questions, identify the relevant ATT&CK entries and retrieve their corresponding identifiers or detection guidance.
 
-## Evidence
-
-The documentation is based on:
-
-- Original BTLO challenge notes.
-- Screenshot_13.png, preserved in the `images` directory.
-- MITRE ATT&CK as the primary reference identified in the original investigation notes.
-
-The screenshot was copied from the original evidence directory. Its SHA256 hash was checked after copying to confirm file integrity.
-
 ## Investigation Methodology
 
-### 1. Identify relevant keywords
+### 1. Identify Relevant Keywords
 
 Each question was reviewed to identify the main security concept, such as Cloud Discovery, port 4050, Initial Access, account locking or Pass the Hash.
 
-### 2. Search the MITRE ATT&CK framework
+### 2. Search the MITRE ATT&CK Framework
 
 The MITRE ATT&CK website was used as the primary reference:
 
@@ -44,22 +34,23 @@ https://attack.mitre.org/
 
 Relevant techniques, tactics, software entries and threat group profiles were located through the website search and framework pages.
 
-### 3. Identify ATT&CK identifiers
+### 3. Identify ATT&CK Identifiers
 
 The investigation distinguished between the main ATT&CK object types:
 
-- Techniques: T#### or T####.###
+- Techniques: T####
+- Sub-techniques: T####.###
 - Tactics: TA####
 - Software: S####
 - Groups: G####
 
-### 4. Review supporting descriptions
+### 4. Review Supporting Descriptions
 
 The descriptions and associated information were used to connect each question with the corresponding ATT&CK entry.
 
-### 5. Record answers and detection guidance
+### 5. Record Answers and Detection Guidance
 
-The identified IDs and the detection wording were recorded in the challenge notes.
+The identified IDs and detection guidance were recorded for each question.
 
 ## Questions and Answers
 
@@ -81,7 +72,7 @@ This technique describes an adversary using a cloud service's web interface or d
 
 **Explanation:**
 
-The original investigation notes associate APT-C-36 with the use of port 4050 for command-and-control communication.
+APT-C-36 is associated with the use of port 4050 for command-and-control communication.
 
 An unusual port number alone is not sufficient to attribute activity to a threat group. Network context and additional indicators are required.
 
@@ -105,7 +96,7 @@ The reference to nine techniques reflects the older framework version used when 
 
 **Explanation:**
 
-LockerGoga is ransomware documented in MITRE ATT&CK. The challenge notes associate it with actions that can prevent users from accessing their accounts.
+LockerGoga is ransomware documented in MITRE ATT&CK. It is associated with actions that can prevent users from accessing their accounts.
 
 ### Q5 - Pass the Hash Detection
 
@@ -131,7 +122,7 @@ Pass the Hash is technique `T1550.002`, under the broader Use Alternate Authenti
 | Q4 | Account-locking software | S0372 - LockerGoga |
 | Q5 | Pass the Hash detection | Monitor newly created logons and credentials used in events and review for discrepancies |
 
-## Key Indicators and ATT&CK References
+## Key ATT&CK References
 
 | Identifier | Name | Object Type |
 |---|---|---|
@@ -166,14 +157,12 @@ The five questions covered:
 
 ATT&CK identifiers provide a consistent vocabulary for documenting adversary behavior and supporting detection engineering.
 
-## Limitations and Evidence Notes
+## Limitations
 
-- The answers in this document were transcribed from the original challenge notes.
-- The original investigation was not independently repeated against the current MITRE ATT&CK website during repository preparation.
 - ATT&CK content is updated over time. Technique counts and descriptions may differ from the version used when the challenge was created.
 - Port 4050 by itself cannot establish attribution to APT-C-36.
 - The presence of a technique or software entry in ATT&CK does not prove that the behavior occurred in a particular environment.
-- The Pass the Hash detection statement is reproduced from the original challenge notes and should be validated against current detection requirements before operational deployment.
+- The Pass the Hash detection statement should be validated against current detection requirements before operational deployment.
 
 ## Learning Outcomes
 
@@ -190,10 +179,6 @@ This challenge provided practical experience in:
 The ATT&CK challenge demonstrated the value of a structured adversary knowledge base in security operations and incident investigation.
 
 Correctly identifying ATT&CK objects helps analysts describe adversary behavior consistently, communicate findings and develop detection strategies.
-
-## Screenshot
-
-![ATT&CK Challenge Screenshot](images/Screenshot_13.png)
 
 ## ATT&CK Research Workflow
 

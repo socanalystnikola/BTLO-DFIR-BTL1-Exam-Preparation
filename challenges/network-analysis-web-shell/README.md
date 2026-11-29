@@ -11,7 +11,6 @@
 | Evidence File | `BTLOPortScan.pcap` |
 | Evidence Size | Approximately 584 KB |
 | Primary Tools | TShark, strings, grep, sort, uniq, awk |
-| Screenshot | `images/Screenshot_16.png` |
 
 ## Overview
 
@@ -289,12 +288,13 @@ flowchart TD
     style F2 fill:#7b3030,color:#fff
 ```
 
-**Evidence note:** The diagram summarizes findings reproduced from the original challenge notes. The original PCAP was not independently re-analyzed during repository documentation. The multipart filename does not independently confirm successful file storage, command requests do not prove successful execution, and the configured reverse connection does not confirm that a connection or interactive shell was established.
+**Evidence note:** The diagram summarizes findings reproduced from the documented challenge findings. The original PCAP was not independently re-analyzed during repository documentation. The multipart filename does not independently confirm successful file storage, command requests do not prove successful execution, and the configured reverse connection does not confirm that a connection or interactive shell was established.
 
 ## Key Indicators
 
 | Indicator | Value | Context |
 |---|---|---|
+| Completion Date | 18 September 2026 |
 | Suspicious source IP | `10.251.96.4` | High volume of TCP SYN packets |
 | Observed port range | `1-1024` | Destination ports in challenge notes |
 | Scan type | TCP SYN | SYN packets without ACK |
@@ -340,7 +340,3 @@ The challenge demonstrates how packet-level analysis can reveal a progression fr
 The most significant indicators recorded in the challenge are the scanning activity from `10.251.96.4`, the uploaded filename `dbfunctions.php`, the `cmd` parameter, and the Python socket connection targeting `10.251.96.4:4422`.
 
 The findings should be treated as challenge-based analysis until validated against the original PCAP and, where available, corresponding server-side and endpoint evidence.
-
-## Screenshot
-
-![Network Analysis - Web Shell challenge](images/Screenshot_16.png)

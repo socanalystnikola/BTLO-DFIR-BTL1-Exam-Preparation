@@ -9,7 +9,6 @@
 | Challenge | Another Injection |
 | Environment | Linux |
 | Preparation Context | Blue Team Level 1 (BTL1) Exam Preparation |
-| Evidence Screenshot | Screenshot_11.png |
 
 ## Overview
 
@@ -17,7 +16,7 @@ This challenge focuses on the static analysis of a Windows executable named `mai
 
 The analysis also examines a Base64-encoded PowerShell command to identify the file downloaded by the sample and the tool it attempts to execute.
 
-The investigation is based on the original challenge notes and recorded command outputs. The original executable is not included in this repository.
+The investigation is based on the documented challenge findings and recorded command outputs. The original executable is not included in this repository.
 
 ## Investigation Objectives
 
@@ -46,8 +45,6 @@ The investigation is based on the original challenge notes and recorded command 
 | File | Description |
 |---|---|
 | `main.exe` | Windows executable analyzed during the original BTLO challenge. |
-| `Screenshot_11.png` | Screenshot retained as challenge evidence. |
-| Original analysis notes | Source of the recorded commands, outputs, and challenge answers. |
 
 The original `main.exe` binary is not included in this repository. Consequently, the recorded findings cannot be independently reproduced from the repository contents alone.
 
@@ -117,7 +114,6 @@ This indicates an attempt to launch PowerShell with execution policy bypass, a h
 
 ### Step 7 - Decode the Embedded PowerShell Command
 
-The original analysis notes record the following decoding approach:
 
 ```bash
 echo "BASE64_VALUE" | base64 -d | tr -d '\0'
@@ -249,6 +245,4 @@ The combination of hidden PowerShell execution, execution-policy bypass paramete
 
 | Evidence item | SHA256 |
 |---|---|
-| Screenshot_11.png | `73A56448078DD3E7083C6429884679F3FD450C326241B76DDC716DDBC8855183` |
-
-The screenshot hash was verified against the original source image after copying it into the challenge directory. The original executable was not included, so its hash could not be recorded or independently verified.
+| Completion Date | 17 September 2026 |

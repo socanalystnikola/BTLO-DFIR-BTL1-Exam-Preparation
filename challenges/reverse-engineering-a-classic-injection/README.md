@@ -8,7 +8,7 @@
 | Category | Malware Analysis / Reverse Engineering |
 | Environment | Linux and isolated Windows analysis VM |
 | Training Context | BTL1 preparation |
-| Completion Date | 21 September 2026, 12:45 |
+| Completion Date | 21 September 2026 |
 
 ## Overview
 
@@ -110,7 +110,6 @@ The challenge demonstrates a process-injection workflow in which a Windows execu
 
 ## Evidence
 
-- `screenshot.png` - BTLO challenge screenshot.
 
 ## Process Injection Analysis Workflow
 
